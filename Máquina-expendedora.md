@@ -65,6 +65,10 @@ Usos:
 - Se encienden los dos cuando estás en modo admin.
 
 ## Software
+### Watchdogs
+Es un mecanismo de seguridad que se usa para evitar el bloqueo de la placa. Si no responde al comportamiento deseado o se bloquea, provoca un reset.
+
+Usos:
 
 
 
