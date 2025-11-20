@@ -69,7 +69,49 @@ Usos:
 Es un mecanismo de seguridad que se usa para evitar el bloqueo de la placa. Si no responde al comportamiento deseado o se bloquea, provoca un reset.
 
 Usos:
+- Desactiva el watchdog y lo configura
+```cpp
+void setup() {
+  wdt_disable();
+  wdt_enable(WDTO_8S);
+}
+```
+- Actualiza el watchdog para que no produzca el reseteo
+```cpp
+void loop() {
+  wdt_reset();
+}
+```
+### Interrupciones
+Es un mecanismo del controlador para responder a eventos, suspende temporalmente el flujo del programa para ejecutar un ISR. Es un opción perfecta para el uso de los botones, porque permite el programa atender a las pulsasiones sin descuidar la ejecución del programa principal.
 
+El código de la ISR debe ser lo más rápida posible, lo ideal sería modidficar variables, activar un flag, etc. Hacer Serial es un comprotamiento lento.
+
+Usos:
+- Detectar cuando de pulsa y se suelta el botón
+```cpp
+attachInterrupt(digitalPinToInterrupt(BUTTON), press_button, CHANGE);
+
+void press_button() {
+  unsigned long interrupt_time = millis();
+
+  if (interrupt_time - last_interrupt_time_button > DEBOUNCE) {
+    if (button_pressed == false) {
+      start_time_button = millis();
+      button_pressed = true;
+      button_rissing = false;
+
+    } else {
+      last_time_button = millis();
+      button_pressed = false;
+      button_rissing = true;
+    }
+  }
+  last_interrupt_time_button = interrupt_time;
+}
+
+
+``
 
 
 
